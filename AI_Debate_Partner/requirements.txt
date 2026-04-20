@@ -1,2 +1,5 @@
 groq
 python-dotenv
+pyttsx3
+flask
+flask-cors

@@ -1,7 +1,11 @@
+import sys
 from topics import DEBATE_TOPICS
 from debate_engine import start_debate
 
 def main():
+    if sys.platform == "win32":
+        sys.stdout.reconfigure(encoding='utf-8')
+
     print("=" * 60)
     print("      🎤 WELCOME TO AI DEBATE PARTNER 🎤")
     print("=" * 60)
@@ -35,9 +39,51 @@ def main():
         if side_choice in ["FOR", "AGAINST"]:
             break
         print("Please type FOR or AGAINST only!")
+        
+    # Persona selection
+    print("\nSelect AI Persona:")
+    print("  1. Aggressive (Blunt, focuses on logical fallacies)")
+    print("  2. Socratic (Responds mostly with challenging questions)")
+    print("  3. Academic (Formal, cites hypotheticals, polite)")
+    
+    while True:
+        try:
+            persona_choice = int(input("\nEnter persona number: "))
+            if persona_choice == 1:
+                persona = "Aggressive"
+                break
+            elif persona_choice == 2:
+                persona = "Socratic"
+                break
+            elif persona_choice == 3:
+                persona = "Academic"
+                break
+            else:
+                print("Invalid number, try 1, 2, or 3!")
+        except ValueError:
+            print("Please enter a number!")
+
+    # Turn selection
+    print("\nWho should go first?")
+    print("  1. Me")
+    print("  2. AI")
+    
+    while True:
+        try:
+            turn_choice = int(input("\nEnter choice number: "))
+            if turn_choice == 1:
+                first_turn = "user"
+                break
+            elif turn_choice == 2:
+                first_turn = "ai"
+                break
+            else:
+                print("Invalid number, try 1 or 2!")
+        except ValueError:
+            print("Please enter a number!")
 
     # Start debate
-    start_debate(topic, side_choice)
+    start_debate(topic, side_choice, persona, first_turn)
 
 if __name__ == "__main__":
     main()
